@@ -1,0 +1,9 @@
+MINSEO KIM — Creative Portfolio V11 (review / launch candidate)
+Extract the entire ZIP. Open index.html or serve the folder with python3 -m http.server 8000 and visit http://localhost:8000. Keep assets/ and all JS/CSS files together.
+English is the default; Korean and Japanese translations are provided. Source media and the embedded MOCHI demo retain their own language settings. The demo is a prototype, not a medical service. Ending the session unloads the iframe; it does not promise deletion of any browser storage.
+
+Deployment: upload the contents of this folder to your GitHub Pages repository root, not the ZIP. No deployment has been performed. When the public HTTPS URL is known, replace the relative og:image value in index.html with the absolute public URL for assets/social-preview.png and add og:url (and canonical URL). Test sharing on LinkedIn. The favicon and 1200x630 share graphic are included.
+
+Before publication: confirm permission for KDM+ team assets, Notion workspace screenshot, campaign footage/music, photos and student council materials. Inspect the mockup for third-party contact details; remove or mask them before public release if not authorized. Unused source images were removed from this deployment copy; previous versions retain originals. Confirm the listed language proficiency and résumé content, and obtain native-speaker review of translations. Replace the MOCHI prototype with its final build when available. The IEC application is planned, not an approved work permit.
+
+QA: local resources and markup checked; Chromium preview tested using inlined resources because direct navigation was blocked in the execution environment. Real hosting, physical mobile devices, GPU rendering, full embedded prototype and external links still require verification. Globe geographic source: Natural Earth low-resolution public-domain country geometry.
