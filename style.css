@@ -186,3 +186,14 @@ html[lang=ko] .metrics strong span[data-i],html[lang=ja] .metrics strong span[da
 
 /* V11 launch polish */
 .career-intent{margin:18px auto 20px;max-width:760px;text-align:center;padding:0 12px}.hero-inner .career-intent p{font-size:clamp(14px,1.8vw,19px);font-weight:700;margin:0 0 7px;line-height:1.45}.career-intent small{display:block;font-size:13px;line-height:1.5;color:#34454a;letter-spacing:0}.bio{align-content:start;gap:12px}.bio .about-portrait{width:min(100%,220px);height:auto;max-height:245px;object-fit:cover;object-position:center 30%;margin:0 0 8px}.skill-links{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:13px;padding-top:10px;border-top:1px solid #25252540}.skill-links a{font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.language-tile{line-height:1.65;overflow-wrap:normal}.tech-label{display:block;margin-top:14px!important;margin-bottom:5px!important}.demo .button{margin:6px 6px 6px 0}.demo .button:disabled{opacity:.5;cursor:not-allowed}.globe-stack{position:relative;width:min(100%,350px);aspect-ratio:1}.globe-stage .globe-stack canvas{width:100%;height:100%;display:block;touch-action:none}.globe-stack .globe-gpu{position:absolute;inset:0;pointer-events:none}.globe-stack .globe-labels{position:relative;background:transparent!important;box-shadow:none!important;filter:none!important}.globe-stack canvas{touch-action:none}.eyebrow,.m-loop-aside .eyebrow{color:#252525}#mochi .eyebrow,#mochi .m-node small,#mochi .m-orbit-center span{color:#8b4e26}#contact .eyebrow{color:#f8f7f2}img.zoom[role=button]{cursor:zoom-in}img.zoom:focus-visible{outline:3px solid #252525;outline-offset:4px}@media(max-width:720px){.career-intent{margin:12px auto}.career-intent small{font-size:12px}.bio .about-portrait{width:min(100%,180px)}}
+
+/* V14: supplementary motion work */
+.student-gallery .motion-work{scroll-margin-top:28px}.motion-work video{display:block;width:100%;height:230px;object-fit:contain;background:var(--cream);border:1px solid #25252522;border-radius:12px;padding:8px}.motion-work figcaption p{font-size:inherit;margin:6px 0}.motion-credit{display:block;font-size:12px;line-height:1.55;color:#454545}.motion-work figcaption{overflow-wrap:anywhere}@media(max-width:700px){.motion-work video{height:auto;aspect-ratio:16/9}}
+
+/* V14 final: standalone archive below all core projects */
+#campus.section{margin-top:0;border-top:0;padding-top:clamp(36px,6vw,80px)}
+#campus .subhead{margin-top:10px}
+#work > .back{display:inline-block;margin-top:22px}
+/* Keep supplemental projects visually subordinate and align their thumbnails. */
+@media(min-width:1000px){#campus .student-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#campus .motion-credit{letter-spacing:0;font-weight:400;text-transform:none}
