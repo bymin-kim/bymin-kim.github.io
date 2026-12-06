@@ -120,66 +120,21 @@ button, [role="button"], .item, .quest {touch-action:manipulation;}
 .bubble::after{content:""; position:absolute; left:50%; bottom:-7px; translate:-50% 0;
   border:8px solid transparent; border-top-color:#fff; border-bottom:0;}
 @keyframes pop{from{opacity:0; scale:.7 .6; translate:0 10px}to{opacity:1; scale:1 1; translate:0 0}}
-.stage.walk-outdoor .room{background:linear-gradient(#99D9FA 0%,#C7EEFF 52%,#9BCF83 53%,#5EAA63 100%)}
-.stage.walk-outdoor .room-blur{filter:none;inset:0}
-.stage.walk-outdoor .rm{display:none}
-.stage.walk-outdoor .room-blur:before{content:'';position:absolute;width:85px;height:85px;right:30px;top:45px;background:#FFF1A7;border-radius:50%;box-shadow:0 0 55px #FFF2B8}
-.stage.walk-outdoor .room-blur:after{content:'';position:absolute;left:-10%;right:-10%;bottom:0;height:36%;background:linear-gradient(155deg,#D5BF8F 0 15%,#E9D8AC 15% 45%,#D3B98D 45%);clip-path:polygon(44% 0,62% 0,100% 100%,0 100%)}
-.stage.walk-outdoor .room-light{background:radial-gradient(circle at 40% 30%,#ffffff40,transparent 65%)}
-
-/* Trail scenery shares the path's vanishing point. Each sprite is anchored at its base. */
-.walk-scenery{display:none; position:absolute; inset:0; overflow:hidden; pointer-events:none; container-type:size;}
+/* Side-view park: independent seamless horizontal layers, behind the puppy. */
+.stage.walk-outdoor .room{background:#DFEDF0;}
+.stage.walk-outdoor .room-blur{display:none;}
+.stage.walk-outdoor .room-light{background:linear-gradient(180deg,#FFF7DD12,transparent 45%,#B28B5620);}
+.walk-scenery{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none;}
 .stage.walk-outdoor .walk-scenery{display:block;}
-.walk-scenery > span{
-  position:absolute; left:54%; top:64%; translate:-50% -100%; transform-origin:50% 100%;
-  transform:translate(var(--rest-x),var(--rest-y)) scale(var(--rest-scale));
-  animation:walkSceneryRecede var(--cycle) cubic-bezier(.18,.58,.52,1) var(--offset) infinite paused;
-}
-.stage.demo-walk-moving .walk-scenery > span{animation-play-state:running;}
-
-.walk-tree{
-  --cycle:3.4s; --near-y:37cqh; --near-scale:1.2; --far-scale:.08;
-  --leaf-light:#C1D987; --leaf:#8DB562; --leaf-shadow:#698E4C;
-  width:clamp(60px,21cqmin,112px); aspect-ratio:3/4;
-  background:radial-gradient(ellipse at 50% 94%,#52683B33 0 24%,transparent 27%) bottom / 100% 14% no-repeat;
-}
-.walk-tree-left{--near-x:-65cqw; --offset:-.55s; --rest-x:-44cqw; --rest-y:24cqh; --rest-scale:.84;}
-.walk-tree-right{--near-x:57cqw; --offset:-.92s; --rest-x:37cqw; --rest-y:25cqh; --rest-scale:.85;}
-.walk-tree-next{
-  --leaf-light:#D9E49A; --leaf:#A3C577; --leaf-shadow:#7FA65E;
-}
-.walk-tree-left.walk-tree-next{--offset:-2.25s; --rest-x:-22cqw; --rest-y:9cqh; --rest-scale:.39;}
-.walk-tree-right.walk-tree-next{--offset:-2.62s; --rest-x:19cqw; --rest-y:10cqh; --rest-scale:.42;}
-.walk-tree::before{
-  content:''; position:absolute; z-index:1; inset:4% 6% 28%;
-  border-radius:49% 51% 43% 46% / 54% 55% 45% 40%;
-  background:radial-gradient(ellipse at 31% 26%,var(--leaf-light),transparent 61%),
-    linear-gradient(143deg,var(--leaf),var(--leaf-shadow));
-  box-shadow:inset 0 -.42em 0 #57744024;
-}
-.walk-tree::after{
-  content:''; position:absolute; bottom:7%; left:44%; width:13%; height:45%; border-radius:35%;
-  background:linear-gradient(90deg,#BB9169,#966B4B);
-}
-
-.walk-shrub{
-  --cycle:6.8s; --near-y:12cqh; --near-scale:1; --far-scale:.22;
-  width:clamp(44px,14cqmin,84px); aspect-ratio:2/1;
-  background:radial-gradient(ellipse at 30% 72%,#8DB784 0 55%,transparent 57%) left bottom / 56% 74% no-repeat,
-    radial-gradient(ellipse at 50% 66%,#AACD91 0 56%,transparent 58%) center bottom / 68% 100% no-repeat,
-    radial-gradient(ellipse at 70% 73%,#7CA780 0 54%,transparent 56%) right bottom / 56% 71% no-repeat;
-}
-.walk-shrub-left{--near-x:-46cqw; --far-x:-18cqw; --offset:-1.37s; --rest-x:-36cqw; --rest-y:7cqh; --rest-scale:.57;}
-.walk-shrub-right{--near-x:40cqw; --far-x:18cqw; --offset:-1.94s; --rest-x:32cqw; --rest-y:8cqh; --rest-scale:.56;}
-.walk-shrub-left.walk-shrub-next{--offset:-4.77s; --rest-x:-18cqw; --rest-y:3cqh; --rest-scale:.34;}
-.walk-shrub-right.walk-shrub-next{--offset:-5.34s; --rest-x:16cqw; --rest-y:4cqh; --rest-scale:.32;}
-
-@keyframes walkSceneryRecede{
-  0%{transform:translate(var(--near-x),var(--near-y)) scale(var(--near-scale));}
-  0%,3%,97%,100%{opacity:0;}
-  12%,78%{opacity:1;}
-  100%{transform:translate(var(--far-x,0cqw),0) scale(var(--far-scale));}
-}
+.walk-scenery svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.walk-layer{animation:walkSideScroll var(--cycle) linear infinite paused;transform-box:view-box;}
+.stage.demo-walk-moving .walk-layer{animation-play-state:running;}
+.walk-clouds{--cycle:64s;}
+.walk-hills{--cycle:27s;}
+.walk-trees{--cycle:12s;}
+.walk-verge{--cycle:8s;}
+.walk-ground{--cycle:6s;}
+@keyframes walkSideScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 
 .walk-banner{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);background:#ffffffdf;border-radius:99px;padding:7px 15px;font-weight:900;font-size:12px;color:#42875B;z-index:18;white-space:nowrap}
 .stage.demo-walk-moving #petWrap{animation:demoDogSteps .45s ease-in-out infinite alternate}
@@ -450,7 +405,7 @@ html:lang(ko) .tab,html:lang(ko) .slotbtn,html:lang(ko) .demo-walk-controls .cta
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001s !important; transition-duration:.05s !important;}
   .stage.demo-walk-moving #petWrap{animation:none;}
-  .stage.walk-outdoor .walk-scenery > span{animation:none;}
+  .stage.walk-outdoor .walk-layer{animation:none;}
 }
 </style>
 </head>
@@ -484,14 +439,56 @@ html:lang(ko) .tab,html:lang(ko) .slotbtn,html:lang(ko) .demo-walk-controls .cta
           <div class="rm dot" style="left:70%;top:90%"></div>
         </div>
         <div class="walk-scenery" aria-hidden="true">
-          <span class="walk-shrub walk-shrub-left"></span>
-          <span class="walk-shrub walk-shrub-right"></span>
-          <span class="walk-shrub walk-shrub-left walk-shrub-next"></span>
-          <span class="walk-shrub walk-shrub-right walk-shrub-next"></span>
-          <span class="walk-tree walk-tree-left"></span>
-          <span class="walk-tree walk-tree-right"></span>
-          <span class="walk-tree walk-tree-left walk-tree-next"></span>
-          <span class="walk-tree walk-tree-right walk-tree-next"></span>
+          <svg viewBox="0 0 400 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="parkSky" x2="0" y2="1"><stop stop-color="#D7E8EE"/><stop offset="1" stop-color="#F6F0D9"/></linearGradient>
+              <linearGradient id="parkLawn" x2="0" y2="1"><stop stop-color="#B9CDA0"/><stop offset="1" stop-color="#D3DDB2"/></linearGradient>
+              <linearGradient id="parkPath" x2="0" y2="1"><stop stop-color="#E7D6BD"/><stop offset="1" stop-color="#F1E3D0"/></linearGradient>
+              <radialGradient id="parkCrown" cx="30%" cy="22%" r="83%"><stop stop-color="#C4D9A7"/><stop offset=".65" stop-color="#9EBE87"/><stop offset="1" stop-color="#86A873"/></radialGradient>
+              <radialGradient id="parkCrownWarm" cx="30%" cy="22%" r="85%"><stop stop-color="#D5DFAB"/><stop offset="1" stop-color="#A6BB80"/></radialGradient>
+              <linearGradient id="parkTrunk"><stop stop-color="#C3A184"/><stop offset="1" stop-color="#A98B70"/></linearGradient>
+              <g id="parkCloudTile" fill="#FFFDF4" opacity=".86">
+                <path d="M31 81C19 81 17 66 30 62C31 50 48 43 60 53C68 43 88 48 91 60C109 60 113 80 96 81Z"/>
+                <path d="M248 45C236 45 233 34 244 30C250 17 268 18 275 27C289 21 307 31 304 42C300 47 287 47 248 45Z"/>
+              </g>
+              <g id="parkHillTile">
+                <path d="M0 148C42 148 64 103 118 106S188 149 229 144S294 100 342 111S380 148 400 148V240H0Z" fill="#B8CDB4"/>
+                <path d="M0 189C45 189 63 150 106 154S169 183 216 179S282 140 328 150S376 189 400 189V244H0Z" fill="#A5BF9D"/>
+              </g>
+              <g id="parkTree">
+                <ellipse cx="0" cy="0" rx="43" ry="8" fill="#78936B" opacity=".2"/>
+                <path d="M-9 0Q-5 -38 -7 -76L7 -79Q5 -35 11 0Z" fill="url(#parkTrunk)"/>
+                <path d="M0 -46L-25 -74M2 -58L23 -87" stroke="#B19678" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <path d="M-45 -64C-65 -83 -53 -111 -36 -118C-41 -145 -7 -159 12 -141C38 -153 57 -130 53 -112C77 -92 59 -62 38 -62C19 -44 -14 -46 -24 -56C-31 -54 -39 -58 -45 -64Z" fill="url(#parkCrown)"/>
+                <path d="M-41 -107C-43 -128 -24 -139 -6 -134C-14 -125 -15 -114 -22 -109C-30 -105 -36 -107 -41 -107Z" fill="#E1E9C4" opacity=".38"/>
+                <path d="M-42 -72Q-23 -59 -4 -69Q17 -56 41 -69" fill="none" stroke="#7FA371" stroke-width="3" opacity=".18" stroke-linecap="round"/>
+              </g>
+              <g id="parkTreeTile">
+                <use href="#parkTree" transform="translate(72 229) scale(.96)"/>
+                <use href="#parkTree" transform="translate(268 218) scale(.78)"/>
+                <use href="#parkTree" transform="translate(345 230) scale(.93)"/>
+              </g>
+              <g id="parkFlower"><path d="M0 0V-10M0 -4L-4 -7" stroke="#87A173" stroke-width="1.6" stroke-linecap="round"/><g fill="#FFF6DF"><circle cy="-13" r="3"/><circle cx="3" cy="-10" r="3"/><circle cx="-3" cy="-10" r="3"/><circle cy="-7" r="3"/></g><circle cy="-10" r="2" fill="#E6B879"/></g>
+              <g id="parkVergeTile">
+                <g fill="#A1BC88"><path d="M10 250Q5 236 15 232Q26 214 41 232Q54 224 62 242L66 250Z"/><path d="M177 248Q169 237 183 231Q192 212 209 231Q224 223 237 243L241 248Z"/><path d="M313 249Q302 236 320 230Q332 215 346 232Q364 223 376 246L379 249Z"/></g>
+                <g fill="#B5CC98"><ellipse cx="32" cy="236" rx="15" ry="7"/><ellipse cx="204" cy="235" rx="18" ry="7"/><ellipse cx="342" cy="235" rx="16" ry="7"/></g>
+                <use href="#parkFlower" transform="translate(95 256)"/><use href="#parkFlower" transform="translate(110 251) scale(.72)"/><use href="#parkFlower" transform="translate(277 258) scale(.9)"/><use href="#parkFlower" transform="translate(289 254) scale(.7)"/>
+              </g>
+              <g id="parkGroundTile">
+                <path d="M0 259C42 259 68 254 104 255S171 262 207 261S274 254 309 255S378 259 400 259V360H0Z" fill="url(#parkPath)"/>
+                <path d="M0 259C42 259 68 254 104 255S171 262 207 261S274 254 309 255S378 259 400 259" fill="none" stroke="#D2C5A6" stroke-width="2" opacity=".7"/>
+                <g fill="#C8B69D" opacity=".38"><ellipse cx="34" cy="298" rx="5" ry="1.4"/><ellipse cx="116" cy="332" rx="7" ry="1.4"/><ellipse cx="209" cy="285" rx="4" ry="1.2"/><ellipse cx="293" cy="315" rx="6" ry="1.4"/><ellipse cx="370" cy="343" rx="5" ry="1.3"/></g>
+              </g>
+            </defs>
+            <rect width="400" height="360" fill="url(#parkSky)"/>
+            <circle cx="325" cy="55" r="24" fill="#FFF3CF" opacity=".85"/>
+            <g class="walk-layer walk-clouds"><use href="#parkCloudTile"/><use href="#parkCloudTile" x="400"/></g>
+            <g class="walk-layer walk-hills"><use href="#parkHillTile"/><use href="#parkHillTile" x="400"/></g>
+            <rect y="206" width="400" height="154" fill="url(#parkLawn)"/>
+            <g class="walk-layer walk-trees"><use href="#parkTreeTile"/><use href="#parkTreeTile" x="400"/></g>
+            <g class="walk-layer walk-verge"><use href="#parkVergeTile"/><use href="#parkVergeTile" x="400"/></g>
+            <g class="walk-layer walk-ground"><use href="#parkGroundTile"/><use href="#parkGroundTile" x="400"/></g>
+          </svg>
         </div>
         <div class="room-light"></div>
       </div>
