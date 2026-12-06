@@ -126,6 +126,61 @@ button, [role="button"], .item, .quest {touch-action:manipulation;}
 .stage.walk-outdoor .room-blur:before{content:'';position:absolute;width:85px;height:85px;right:30px;top:45px;background:#FFF1A7;border-radius:50%;box-shadow:0 0 55px #FFF2B8}
 .stage.walk-outdoor .room-blur:after{content:'';position:absolute;left:-10%;right:-10%;bottom:0;height:36%;background:linear-gradient(155deg,#D5BF8F 0 15%,#E9D8AC 15% 45%,#D3B98D 45%);clip-path:polygon(44% 0,62% 0,100% 100%,0 100%)}
 .stage.walk-outdoor .room-light{background:radial-gradient(circle at 40% 30%,#ffffff40,transparent 65%)}
+
+/* Trail scenery shares the path's vanishing point. Each sprite is anchored at its base. */
+.walk-scenery{display:none; position:absolute; inset:0; overflow:hidden; pointer-events:none; container-type:size;}
+.stage.walk-outdoor .walk-scenery{display:block;}
+.walk-scenery > span{
+  position:absolute; left:54%; top:64%; translate:-50% -100%; transform-origin:50% 100%;
+  transform:translate(var(--rest-x),var(--rest-y)) scale(var(--rest-scale));
+  animation:walkSceneryRecede var(--cycle) cubic-bezier(.18,.58,.52,1) var(--offset) infinite paused;
+}
+.stage.demo-walk-moving .walk-scenery > span{animation-play-state:running;}
+
+.walk-tree{
+  --cycle:3.4s; --near-y:37cqh; --near-scale:1.2; --far-scale:.08;
+  --leaf-light:#C1D987; --leaf:#8DB562; --leaf-shadow:#698E4C;
+  width:clamp(60px,21cqmin,112px); aspect-ratio:3/4;
+  background:radial-gradient(ellipse at 50% 94%,#52683B33 0 24%,transparent 27%) bottom / 100% 14% no-repeat;
+}
+.walk-tree-left{--near-x:-65cqw; --offset:-.55s; --rest-x:-44cqw; --rest-y:24cqh; --rest-scale:.84;}
+.walk-tree-right{--near-x:57cqw; --offset:-.92s; --rest-x:37cqw; --rest-y:25cqh; --rest-scale:.85;}
+.walk-tree-next{
+  --leaf-light:#D9E49A; --leaf:#A3C577; --leaf-shadow:#7FA65E;
+}
+.walk-tree-left.walk-tree-next{--offset:-2.25s; --rest-x:-22cqw; --rest-y:9cqh; --rest-scale:.39;}
+.walk-tree-right.walk-tree-next{--offset:-2.62s; --rest-x:19cqw; --rest-y:10cqh; --rest-scale:.42;}
+.walk-tree::before{
+  content:''; position:absolute; z-index:1; inset:4% 6% 28%;
+  border-radius:49% 51% 43% 46% / 54% 55% 45% 40%;
+  background:radial-gradient(ellipse at 31% 26%,var(--leaf-light),transparent 61%),
+    linear-gradient(143deg,var(--leaf),var(--leaf-shadow));
+  box-shadow:inset 0 -.42em 0 #57744024;
+}
+.walk-tree::after{
+  content:''; position:absolute; bottom:7%; left:44%; width:13%; height:45%; border-radius:35%;
+  background:linear-gradient(90deg,#BB9169,#966B4B);
+}
+
+.walk-shrub{
+  --cycle:6.8s; --near-y:12cqh; --near-scale:1; --far-scale:.22;
+  width:clamp(44px,14cqmin,84px); aspect-ratio:2/1;
+  background:radial-gradient(ellipse at 30% 72%,#8DB784 0 55%,transparent 57%) left bottom / 56% 74% no-repeat,
+    radial-gradient(ellipse at 50% 66%,#AACD91 0 56%,transparent 58%) center bottom / 68% 100% no-repeat,
+    radial-gradient(ellipse at 70% 73%,#7CA780 0 54%,transparent 56%) right bottom / 56% 71% no-repeat;
+}
+.walk-shrub-left{--near-x:-46cqw; --far-x:-18cqw; --offset:-1.37s; --rest-x:-36cqw; --rest-y:7cqh; --rest-scale:.57;}
+.walk-shrub-right{--near-x:40cqw; --far-x:18cqw; --offset:-1.94s; --rest-x:32cqw; --rest-y:8cqh; --rest-scale:.56;}
+.walk-shrub-left.walk-shrub-next{--offset:-4.77s; --rest-x:-18cqw; --rest-y:3cqh; --rest-scale:.34;}
+.walk-shrub-right.walk-shrub-next{--offset:-5.34s; --rest-x:16cqw; --rest-y:4cqh; --rest-scale:.32;}
+
+@keyframes walkSceneryRecede{
+  0%{transform:translate(var(--near-x),var(--near-y)) scale(var(--near-scale));}
+  0%,3%,97%,100%{opacity:0;}
+  12%,78%{opacity:1;}
+  100%{transform:translate(var(--far-x,0cqw),0) scale(var(--far-scale));}
+}
+
 .walk-banner{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);background:#ffffffdf;border-radius:99px;padding:7px 15px;font-weight:900;font-size:12px;color:#42875B;z-index:18;white-space:nowrap}
 .stage.demo-walk-moving #petWrap{animation:demoDogSteps .45s ease-in-out infinite alternate}
 .stage.demo-walk-paused #petWrap{animation:none}
@@ -395,6 +450,7 @@ html:lang(ko) .tab,html:lang(ko) .slotbtn,html:lang(ko) .demo-walk-controls .cta
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001s !important; transition-duration:.05s !important;}
   .stage.demo-walk-moving #petWrap{animation:none;}
+  .stage.walk-outdoor .walk-scenery > span{animation:none;}
 }
 </style>
 </head>
@@ -426,6 +482,16 @@ html:lang(ko) .tab,html:lang(ko) .slotbtn,html:lang(ko) .demo-walk-controls .cta
           <div class="rm bed"></div><div class="rm rug"></div>
           <div class="rm dot" style="left:20%;top:86%"></div>
           <div class="rm dot" style="left:70%;top:90%"></div>
+        </div>
+        <div class="walk-scenery" aria-hidden="true">
+          <span class="walk-shrub walk-shrub-left"></span>
+          <span class="walk-shrub walk-shrub-right"></span>
+          <span class="walk-shrub walk-shrub-left walk-shrub-next"></span>
+          <span class="walk-shrub walk-shrub-right walk-shrub-next"></span>
+          <span class="walk-tree walk-tree-left"></span>
+          <span class="walk-tree walk-tree-right"></span>
+          <span class="walk-tree walk-tree-left walk-tree-next"></span>
+          <span class="walk-tree walk-tree-right walk-tree-next"></span>
         </div>
         <div class="room-light"></div>
       </div>
