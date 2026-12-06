@@ -1,9 +1,27 @@
-MINSEO KIM — Creative Portfolio V11 (review / launch candidate)
-Extract the entire ZIP. Open index.html or serve the folder with python3 -m http.server 8000 and visit http://localhost:8000. Keep assets/ and all JS/CSS files together.
-English is the default; Korean and Japanese translations are provided. Source media and the embedded MOCHI demo retain their own language settings. The demo is a prototype, not a medical service. Ending the session unloads the iframe; it does not promise deletion of any browser storage.
+MINSEO KIM — Creative Portfolio V16
+Live site: https://bymin-kim.github.io/
 
-Deployment: upload the contents of this folder to your GitHub Pages repository root, not the ZIP. No deployment has been performed. When the public HTTPS URL is known, replace the relative og:image value in index.html with the absolute public URL for assets/social-preview.png and add og:url (and canonical URL). Test sharing on LinkedIn. The favicon and 1200x630 share graphic are included.
+Project structure
+- index.html: portfolio markup and metadata.
+- style.css: base styles and ordered feature/responsive overrides. Preserve cascade order.
+- script.js: hover previews, lightbox, prototype comparison and episode list.
+- i18n.js: Korean and Japanese translations.
+- v9.js: language switching, interactive globe and MOCHI demo lifecycle.
+- world-land.js: local globe texture (Natural Earth public-domain country geometry).
+- assets/: portfolio images, videos, resume and worksheet.
+- mochi/index.html: canonical interactive MOCHI build. Update this file when publishing a new prototype.
+- assets/mochi.html: compatibility redirect for legacy links; do not upload a second app build here.
 
-Before publication: confirm permission for KDM+ team assets, Notion workspace screenshot, campaign footage/music, photos and student council materials. Inspect the mockup for third-party contact details; remove or mask them before public release if not authorized. Unused source images were removed from this deployment copy; previous versions retain originals. Confirm the listed language proficiency and résumé content, and obtain native-speaker review of translations. Replace the MOCHI prototype with its final build when available. The IEC application is planned, not an approved work permit.
+Local preview: run python3 -m http.server 8000 from the repository root and open http://localhost:8000. Keep relative paths intact.
+Deployment: GitHub Pages from the repository's configured publishing source; verify the live site after changes.
+When changing JS or CSS, update its version query in index.html as needed to avoid stale browser caches.
 
-QA: local resources and markup checked; Chromium preview tested using inlined resources because direct navigation was blocked in the execution environment. Real hosting, physical mobile devices, GPU rendering, full embedded prototype and external links still require verification. Globe geographic source: Natural Earth low-resolution public-domain country geometry.
+Regression checks before publishing:
+- English, Korean and Japanese switching and persistence.
+- Mobile navigation, gallery, keyboard-accessible lightbox, comparison slider.
+- Globe pointer/keyboard interaction, reduced motion and hidden-tab behavior.
+- MOCHI load, reload, end session, and legacy redirect.
+- Video hover/playback, resume and worksheet links, social metadata.
+- Confirm third-party asset permissions, translations, resume accuracy and career availability.
+
+MOCHI is a prototype, not a medical service. Ending the session unloads the iframe; it does not guarantee deletion of browser storage. IEC application is planned, not an approved work permit.
